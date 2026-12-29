@@ -60,6 +60,16 @@ export function slotDate(date: string, minutes: number): Date {
   return new Date(year, month - 1, day, Math.floor(minutes / 60), minutes % 60);
 }
 
+/** A booking day as "Fri, 10 Jan 2030". */
+export function formatDay(date: string): string {
+  return slotDate(date, 0).toLocaleDateString(undefined, {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
 /** Why a booking cannot be saved, or null when it can. */
 export function findBookingProblem(
   request: BookingRequest,
